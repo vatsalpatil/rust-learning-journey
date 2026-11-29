@@ -4,7 +4,7 @@
 
 ## Owner's goal
 - Vatsal is **learning Rust from scratch, for fun and curiosity**. Background: Python / data analysis.
-- Learning in public: each finished program becomes a numbered **LinkedIn post ("Learning Rust | Part N")** with a short demo video, linking to this GitHub repo.
+- Learning in public: each finished program becomes a numbered **LinkedIn and X post ("Learning Rust | Part N")** with a short demo video, linking to this GitHub repo.
 - Priority is **understanding**, not production code. Keep programs small, beginner-friendly and heavily commented.
 
 ## How the project works
@@ -27,6 +27,7 @@
 4. Record a demo video into `assets/` (terminal-style, real program output).
 5. Add a "Part N" section to `README.md` and a row to the table above.
 6. Draft the LinkedIn post: hook line, what I built, ✅ what I learned, 💡 takeaway, GitHub link, ask readers for ideas, hashtags. Always get the owner's approval before posting.
+7. Draft the X post (max 280 chars, a link counts as 23, an emoji as 2): "🦀 Learning Rust | Part N: <name>", one line on what I built, a short "Learned:" list, GitHub link, `#RustLang #LearningInPublic`. Attach the same demo video. Get approval before posting.
 
 ## Rule: every folder has its own README, named after the folder
 - **Every folder must contain its own README** that explains what is in it (build output like `target/` excepted).
@@ -43,3 +44,5 @@
 
 ## Links
 - GitHub: https://github.com/vatsalpatil/rust-learning-journey
+- X: https://x.com/VatsalPatil1308
+- Posted so far: Part 1 on LinkedIn and X (2026-11-29)
