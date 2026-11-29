@@ -21,12 +21,18 @@
 - Dependencies: `rand = "0.10"` (API: `rand::rng().random_range(a..=b)`, trait `rand::RngExt`).
 
 ## Adding a new part (the workflow)
-1. Create `src/<Lesson_Name>/<Lesson_Name>.rs` with a `//!` header listing the concepts, plus line comments explaining *why*.
+1. Create `src/<Lesson_Name>/<Lesson_Name>.rs` plus `src/<Lesson_Name>/README.md`, and add a row to `src/README.md`. The `.rs` file gets a `//!` header listing the concepts, plus line comments explaining *why*.
 2. Add a `[[bin]]` entry to `Cargo.toml` (snake_case name).
 3. `cargo run --bin <name>` to check it works.
 4. Record a demo video into `assets/` (terminal-style, real program output).
 5. Add a "Part N" section to `README.md` and a row to the table above.
 6. Draft the LinkedIn post: hook line, what I built, ✅ what I learned, 💡 takeaway, GitHub link, ask readers for ideas, hashtags. Always get the owner's approval before posting.
+
+## Rule: every folder has its own README.md
+- **Every folder in the project must contain a `README.md`** that explains what is in it (build output like `target/` excepted).
+- Lesson folders: what the program does, how to run it, how it works step by step, and what was learned.
+- Other folders (`src/`, `assets/`, ...): what the folder holds, with a table of its contents.
+- When you add, rename or change a folder or file, update that folder's `README.md` (and `src/README.md` for a new lesson) in the same change.
 
 ## Conventions for AI helpers
 - Explain new Rust concepts simply; compare to Python where it helps.

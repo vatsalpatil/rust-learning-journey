@@ -1,0 +1,10 @@
+# src/
+
+All lesson source code. Each lesson has its own folder with one `.rs` file and a `README.md`.
+
+| Part | Folder | Binary |
+|------|--------|--------|
+| 0 | [Hello_World](Hello_World/) | `hello_world` |
+| 1 | [Guessing_Game](Guessing_Game/) | `guessing_game` |
+
+`main.rs` is the default Cargo stub, not a lesson.
