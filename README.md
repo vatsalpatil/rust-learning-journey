@@ -32,3 +32,6 @@ cargo run --bin hello_world
 
 ## Requirements
 - [Rust](https://www.rust-lang.org/tools/install) (edition 2024)
+
+## Posts
+Everything I share on LinkedIn and X is logged in [SOCIAL_POSTS.md](SOCIAL_POSTS.md).

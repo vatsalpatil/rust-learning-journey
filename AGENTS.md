@@ -26,8 +26,21 @@
 3. `cargo run --bin <name>` to check it works.
 4. Record a demo video into `assets/` (terminal-style, real program output).
 5. Add a "Part N" section to `README.md` and a row to the table above.
-6. Draft the LinkedIn post: hook line, what I built, ✅ what I learned, 💡 takeaway, GitHub link, ask readers for ideas, hashtags. Always get the owner's approval before posting.
-7. Draft the X post (max 280 chars, a link counts as 23, an emoji as 2): "🦀 Learning Rust | Part N: <name>", one line on what I built, a short "Learned:" list, GitHub link, `#RustLang #LearningInPublic`. Attach the same demo video. Get approval before posting.
+6. Commit and push to GitHub, so the link in the posts works.
+7. Post on social media (see below).
+
+## Rule: "post on social media"
+When the owner finishes something and says **"post on social media"**, that is the go-ahead to publish on **both LinkedIn and X** without asking again:
+1. Write both posts from what was built and learned (formats below), and attach the demo video from `assets/`.
+2. Publish them through the connected browser (owner is signed in to linkedin.com and x.com). If a sign-in page appears, ask the owner to sign in, then continue.
+3. Add a new section at the top of `SOCIAL_POSTS.md` with the date, what was built and learned, links, and the exact text of both posts. Commit and push.
+4. Report the result and the post links.
+
+Post formats:
+- **LinkedIn:** "🦀 Learning Rust | Part N: <title>", why I'm learning (fun & curiosity), 🎮 what I built, 🧠 what I learned as ✅ bullets, 💡 biggest takeaway, 💻 GitHub link, ask readers what to build next, hashtags. Remove LinkedIn's automatic link-preview card so the video can attach.
+- **X:** max 280 chars (a link counts as 23, an emoji as 2): "🦀 Learning Rust | Part N: <title>", one line on what I built, a short "Learned:" list, GitHub link, `#RustLang #LearningInPublic`. Same video.
+
+`SOCIAL_POSTS.md` is the single log of every post. Don't create separate per-post files.
 
 ## Rule: every folder has its own README, named after the folder
 - **Every folder must contain its own README** that explains what is in it (build output like `target/` excepted).
@@ -40,9 +53,9 @@
 - Explain new Rust concepts simply; compare to Python where it helps.
 - Don't add complex abstractions, frameworks or extra crates unless the lesson is about them.
 - Never commit build output (`target/`, `*.exe`, `*.pdb`).
-- Ask before pushing to GitHub or posting anything publicly.
+- Ask before pushing to GitHub or posting publicly, except when the owner says "post on social media" (that covers the push and both posts).
 
 ## Links
 - GitHub: https://github.com/vatsalpatil/rust-learning-journey
 - X: https://x.com/VatsalPatil1308
-- Posted so far: Part 1 on LinkedIn and X (2026-11-29)
+- Post log: `SOCIAL_POSTS.md`
