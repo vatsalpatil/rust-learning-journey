@@ -1,0 +1,15 @@
+[package]
+name = "Practice_1"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+rand = "0.10.4"
+
+[[bin]]
+name = "guessing_game"
+path = "src/Guessing_Game/Guessing_Game.rs"
+
+[[bin]]
+name = "hello_world"
+path = "src/Hello_World/Hello_World.rs"
