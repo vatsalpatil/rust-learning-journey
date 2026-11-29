@@ -37,8 +37,16 @@ When the owner finishes something and says **"post on social media"**, that is t
 4. Report the result and the post links.
 
 Post formats:
-- **LinkedIn:** "🦀 Learning Rust | Part N: <title>", why I'm learning (fun & curiosity), 🎮 what I built, 🧠 what I learned as ✅ bullets, 💡 biggest takeaway, 💻 GitHub link, ask readers what to build next, hashtags. Remove LinkedIn's automatic link-preview card so the video can attach.
-- **X:** max 280 chars (a link counts as 23, an emoji as 2): "🦀 Learning Rust | Part N: <title>", one line on what I built, a short "Learned:" list, GitHub link, `#RustLang #LearningInPublic`. Same video.
+- **LinkedIn:** a full post that tells what I built, what I learned, one takeaway, the GitHub link and a question to readers, plus hashtags. Remove LinkedIn's automatic link-preview card so the video can attach.
+- **X:** max 280 chars (a link counts as 23, an emoji as 2). The hook, one or two lines on what I built or learned, the GitHub link, `#RustLang #LearningInPublic`. Same video.
+
+**Every post must feel fresh, human-written and attractive:**
+- Never reuse the previous post's structure, opening line or emoji pattern. Check `SOCIAL_POSTS.md` first and do something different.
+- Rotate the angle: a story ("I got stuck on X for an hour..."), a surprise or "aha" moment, a before/after, a mistake I made, a mini-tutorial with a code snippet, a question to readers, a Python-vs-Rust comparison, a small win.
+- Write like a real person in first person: casual, honest, a little personality. Short lines, varied rhythm. Mention a real detail from this part (a bug, a compiler error, something funny).
+- Avoid AI-sounding phrasing: no "Excited to share", "Delighted to announce", "In today's fast-paced world", "game-changer", "dive into", "Let's embark". Use emojis to accent, not to decorate every line.
+- Keep the series tag ("Learning Rust | Part N") somewhere, but its position and wording can change.
+- The demo video's look can change too (colours, layout, title card), as long as it shows the real program running.
 
 `SOCIAL_POSTS.md` is the single log of every post. Don't create separate per-post files.
 
