@@ -1,1 +1,1 @@
-@Practice_1_AGENTS.md
+@AGENTS.md
