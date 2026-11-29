@@ -1,6 +1,6 @@
 # src/
 
-All lesson source code. Each lesson has its own folder with one `.rs` file and a `README.md`.
+All lesson source code. Each lesson has its own folder with one `.rs` file and a `<Folder>_README.md`.
 
 | Part | Folder | Binary |
 |------|--------|--------|
