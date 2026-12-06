@@ -2,6 +2,30 @@
 
 Rust programs I write while learning the language, for fun and out of curiosity. Each part is a small, runnable program with comments that explain what I learned.
 
+📍 **What's next:** see the step-by-step [LEARNING_PLAN.md](LEARNING_PLAN.md).
+
+## Part 2: Temperature Converter 🌡️
+
+https://github.com/vatsalpatil/rust-learning-journey/raw/main/assets/temperature_converter_demo.mp4
+
+A menu program that converts between Celsius, Fahrenheit and Kelvin until you choose Quit.
+
+**Concepts covered**
+- Writing my own functions with parameters and return values (`fn name(x: f64) -> f64`)
+- The last line without `;` is the return value
+- Reusing functions inside functions (F → C → K)
+- `f64` decimals vs whole numbers (and why `9.0`, not `9`)
+- `if / else if / else`, `==`, `!=`, `&&`, `||`, `matches!`
+- Tuples: one `match` gives back `(result, from, to)`; `unreachable!()`
+- Formatting decimals with `{:.2}`
+
+**Run it**
+```bash
+cargo run --bin temperature_converter
+```
+
+Source: [`src/Temperature_Converter/Temperature_Converter.rs`](src/Temperature_Converter/Temperature_Converter.rs)
+
 ## Part 1: Guessing Game 🎯
 
 https://github.com/vatsalpatil/rust-learning-journey/raw/main/assets/guessing_game_demo.mp4
