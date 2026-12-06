@@ -8,6 +8,66 @@ A log of everything I've built and learned, as posted on LinkedIn and X. Newest 
 
 ---
 
+## Part 3: Loops Playground (Multiplication Table & FizzBuzz) 🔁
+
+| | |
+|---|---|
+| **Posted** | 2026-12-06 on [LinkedIn](https://www.linkedin.com/in/vatsal-patil-799330192/recent-activity/all/) ✅ and [X](https://x.com/VatsalPatil1308/status/2129639016459067844) ✅ |
+| **Built** | Terminal menu with 3 mini programs: multiplication table, FizzBuzz, rocket countdown |
+| **Code** | [`src/Loops_FizzBuzz/`](src/Loops_FizzBuzz/) |
+| **Video** | [`assets/loops_fizzbuzz_demo.mp4`](assets/loops_fizzbuzz_demo.mp4) |
+| **Learned** | `for` + ranges (`..=` vs `..`), `while`, `%`, `.rev()`, `print!`, `-=`, `return` in a loop, `{:>4}`, why `read_input()` isn't a one-liner |
+| **Angle** | LinkedIn: series format (same sections as edited Part 2, progress line Part 1 → 3). X: the FizzBuzz "check 15 first" trap + no one-line `input()` |
+
+### LinkedIn
+
+```text
+🦀 Learning Rust | Part 3: Loops & FizzBuzz 🔁
+
+Part 1 was a Guessing Game 🎯 (variables, input, match).
+Part 2 was a Temperature Converter 🌡️ (my own functions).
+Now the next stage: making code repeat itself without losing control 🚀
+
+🎮 What I built
+A "Loops Playground" in the terminal with 3 mini programs: a times table, FizzBuzz and a rocket countdown (demo video 👇)
+
+🧠 What I learned
+✅ Rust has 3 loops: loop (forever until break), while (while something is true) and for (once per value)
+✅ 1..=10 includes 10, but 1..10 stops at 9
+✅ % answers "is it divisible?", and in FizzBuzz the order matters: check 15 first, or 15 just prints "Fizz"
+✅ .rev() counts backwards: for n in (1..=5).rev()
+✅ return inside a loop: keep asking until the user types a real number
+✅ {:>4} right-aligns numbers so the table lines up
+
+💡 Biggest takeaway
+I asked: why doesn't Rust have a one-line input() like Python?
+Because reading input can fail, and Rust wants you to see that. So I wrote my own read_input() once, and now that's my one-liner.
+
+📈 Progress: Part 1 ✅ → Part 2 ✅ → Part 3 ✅ → Part 4 (a calculator) is next!
+
+💻 Code + line-by-line explanations: https://github.com/vatsalpatil/rust-learning-journey
+
+Be honest: the first time you wrote FizzBuzz, did you check 15 first? 😄
+
+#Rust #RustLang #LearningInPublic #100DaysOfCode #Programming #SoftwareDevelopment
+```
+
+### X
+
+```text
+Learning Rust | Part 3 🔁 Loops + FizzBuzz.
+
+The trap: check 15 before 3, or 15 prints "Fizz". if/else if stops at the first match.
+
+Also learned Rust has no one-line input(), so I wrote my own.
+
+https://github.com/vatsalpatil/rust-learning-journey
+
+#RustLang #LearningInPublic
+```
+
+---
+
 ## Part 2: Temperature Converter 🌡️
 
 | | |
