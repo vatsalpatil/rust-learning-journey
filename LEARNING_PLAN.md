@@ -21,7 +21,7 @@ Tick each box when it's done ✅
 | ✅ | 0 | Hello World | `fn main`, `println!` |
 | ✅ | 1 | Guessing Game | `let`/`mut`, input, `parse`, `match`, `Result`, `loop` |
 | ✅ | 2 | Temperature Converter (°C ↔ °F) | Number types (`i32`, `f64`), maths, `if / else`, writing your own **functions** with inputs and return values |
-| ⬜ | 3 | Multiplication Table & FizzBuzz | `for` loops, ranges (`1..=10`), `while`, the `%` operator |
+| ✅ | 3 | Multiplication Table & FizzBuzz | `for` loops, ranges (`1..=10`), `while`, the `%` operator |
 | ⬜ | 4 | Simple Calculator | `match` on text (`"+"`, `"-"`), `char`, handling divide-by-zero |
 
 **Challenge for Stage 1:** add a "play again? (y/n)" question to the Guessing Game, and count how many guesses it took.

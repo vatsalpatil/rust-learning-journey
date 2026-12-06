@@ -4,6 +4,26 @@ Rust programs I write while learning the language, for fun and out of curiosity.
 
 📍 **What's next:** see the step-by-step [LEARNING_PLAN.md](LEARNING_PLAN.md).
 
+## Part 3: Multiplication Table & FizzBuzz 🔁
+
+https://github.com/vatsalpatil/rust-learning-journey/raw/main/assets/loops_fizzbuzz_demo.mp4
+
+A "Loops Playground" menu: a multiplication table, the classic FizzBuzz puzzle, and a rocket countdown.
+
+**Concepts covered**
+- `for` loops over ranges: `1..=10` (10 included) vs `1..10`
+- `while` loops and `-=`
+- The remainder operator `%` (and why FizzBuzz checks 15 first)
+- `.rev()` to count backwards, `print!` vs `println!`
+- `return` inside a loop, functions that return nothing, `{:>4}` alignment
+
+**Run it**
+```bash
+cargo run --bin loops_fizzbuzz
+```
+
+Source: [`src/Loops_FizzBuzz/Loops_FizzBuzz.rs`](src/Loops_FizzBuzz/Loops_FizzBuzz.rs)
+
 ## Part 2: Temperature Converter 🌡️
 
 https://github.com/vatsalpatil/rust-learning-journey/raw/main/assets/temperature_converter_demo.mp4
