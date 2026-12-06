@@ -17,37 +17,38 @@ A log of everything I've built and learned, as posted on LinkedIn and X. Newest 
 | **Code** | [`src/Temperature_Converter/`](src/Temperature_Converter/) |
 | **Video** | [`assets/temperature_converter_demo.mp4`](assets/temperature_converter_demo.mp4) |
 | **Learned** | Own functions with parameters and return values, reusing functions, `f64`, `if / else if`, `&&` / `\|\|`, `matches!`, tuples from a `match`, `unreachable!()`, `{:.2}` |
-| **Angle** | Story of a mistake: the ugly `!=` line, then the refactor |
+| **Angle** | Series continuation (Part 1 → Part 2 stage), same section layout as Part 1. LinkedIn post edited on 2026-12-06 to this version; X kept the original "mistake story" text |
 
 ### LinkedIn
 
 ```text
-My first version of this program had a line I'm a little embarrassed about:
+🦀 Learning Rust | Part 2: Temperature Converter 🌡️
 
-choice != "1" && choice != "2" && choice != "3" && choice != "4" && choice != "5" && choice != "6"
+Part 1 was a Guessing Game 🎯. It taught me variables, input, and match.
+Now I've moved to the next stage of my Rust journey: writing my own functions! 🚀
 
-It worked. It was also ugly 😅
+🎮 What I built
+A terminal menu that converts between Celsius, Fahrenheit and Kelvin (6 directions), and it rejects impossible temperatures like -500 K 🥶 (demo video 👇)
 
-Learning Rust | Part 2: a temperature converter 🌡️
-°C ↔ °F ↔ K, from a simple terminal menu (demo below).
+🧠 What I learned
+✅ Writing my own functions with inputs and a return value
+✅ In Rust, the last line without a semicolon is the return value (this one surprised me, coming from Python)
+✅ Reusing functions inside functions: F → C → K, so each formula lives in one place
+✅ f64 for decimals. Rust won't do celsius * 9; you must write 9.0
+✅ if / else if, &&, || and matches! for decisions
+✅ A match that returns a tuple (result, "°C", "K"), which turned 6 if-blocks into 1 println!
 
-The fun part wasn't the formulas. It was cleaning up my own code:
+💡 Biggest takeaway
+My first version worked but had a huge line of choice != "1" && choice != "2" && ... 😅
+Cleaning it up taught me more Rust than writing it did.
 
-→ I wrote my own functions for the first time. In Rust, the last line without a semicolon is the return value. Coming from Python, that one tripped me up.
-→ Kelvin conversions reuse the other functions (F → C → K), so each formula lives in one place.
-→ That long line became matches!(choice, "1" | "2" | ...).
-→ Six separate if-blocks became ONE match that returns a tuple: (result, "°C", "K"). One println! instead of six.
-→ And -500 K now gets rejected. Absolute zero is a hard limit 🥶
+📈 Progress: Part 1 ✅ → Part 2 ✅ → Part 3 (loops & FizzBuzz) is next!
 
-Also: Rust refuses to do celsius * 9. You have to write 9.0. No silent mixing of decimals and whole numbers. Annoying for 5 minutes, then it makes total sense.
+💻 Code + line-by-line explanations: https://github.com/vatsalpatil/rust-learning-journey
 
-Takeaway: getting it to work is step one. Making it readable is where I actually learned the language.
+What should I build after the basics? Drop your ideas in the comments 👇
 
-Code + a line-by-line explanation for beginners: https://github.com/vatsalpatil/rust-learning-journey
-
-Python folks: what was the Rust (or any language) rule that surprised you most?
-
-#Rust #RustLang #LearningInPublic #100DaysOfCode #Programming
+#Rust #RustLang #LearningInPublic #100DaysOfCode #Programming #SoftwareDevelopment
 ```
 
 ### X
