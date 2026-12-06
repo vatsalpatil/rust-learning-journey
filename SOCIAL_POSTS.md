@@ -8,6 +8,64 @@ A log of everything I've built and learned, as posted on LinkedIn and X. Newest 
 
 ---
 
+## Part 2: Temperature Converter 🌡️
+
+| | |
+|---|---|
+| **Posted** | 2026-12-06 on [LinkedIn](https://www.linkedin.com/feed/update/urn:li:ugcPost:7535356150926610433/) ✅ and [X](https://x.com/VatsalPatil1308/status/2129589980863643983) ✅ |
+| **Built** | Terminal menu that converts between °C, °F and K (6 directions), rejects negative Kelvin |
+| **Code** | [`src/Temperature_Converter/`](src/Temperature_Converter/) |
+| **Video** | [`assets/temperature_converter_demo.mp4`](assets/temperature_converter_demo.mp4) |
+| **Learned** | Own functions with parameters and return values, reusing functions, `f64`, `if / else if`, `&&` / `\|\|`, `matches!`, tuples from a `match`, `unreachable!()`, `{:.2}` |
+| **Angle** | Story of a mistake: the ugly `!=` line, then the refactor |
+
+### LinkedIn
+
+```text
+My first version of this program had a line I'm a little embarrassed about:
+
+choice != "1" && choice != "2" && choice != "3" && choice != "4" && choice != "5" && choice != "6"
+
+It worked. It was also ugly 😅
+
+Learning Rust | Part 2: a temperature converter 🌡️
+°C ↔ °F ↔ K, from a simple terminal menu (demo below).
+
+The fun part wasn't the formulas. It was cleaning up my own code:
+
+→ I wrote my own functions for the first time. In Rust, the last line without a semicolon is the return value. Coming from Python, that one tripped me up.
+→ Kelvin conversions reuse the other functions (F → C → K), so each formula lives in one place.
+→ That long line became matches!(choice, "1" | "2" | ...).
+→ Six separate if-blocks became ONE match that returns a tuple: (result, "°C", "K"). One println! instead of six.
+→ And -500 K now gets rejected. Absolute zero is a hard limit 🥶
+
+Also: Rust refuses to do celsius * 9. You have to write 9.0. No silent mixing of decimals and whole numbers. Annoying for 5 minutes, then it makes total sense.
+
+Takeaway: getting it to work is step one. Making it readable is where I actually learned the language.
+
+Code + a line-by-line explanation for beginners: https://github.com/vatsalpatil/rust-learning-journey
+
+Python folks: what was the Rust (or any language) rule that surprised you most?
+
+#Rust #RustLang #LearningInPublic #100DaysOfCode #Programming
+```
+
+### X
+
+```text
+My first version had this line:
+
+choice != "1" && choice != "2" && ... && choice != "6"
+
+😅 Rust Part 2: a °C/°F/K converter. Refactored it into one match that returns a tuple. 30 lines gone.
+
+https://github.com/vatsalpatil/rust-learning-journey
+
+#RustLang #LearningInPublic
+```
+
+---
+
 ## Part 1: Guessing Game 🎯
 
 | | |
