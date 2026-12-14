@@ -8,6 +8,68 @@ A log of everything I've built and learned, as posted on LinkedIn and X. Newest 
 
 ---
 
+## Part 4: Rusty Bank (Simple Banking System) 🏦
+
+| | |
+|---|---|
+| **Posted** | 2026-12-15 on [LinkedIn](https://www.linkedin.com/in/vatsal-patil-799330192/recent-activity/all/) ✅ and [X](https://x.com/VatsalPatil1308/status/2132550923872526429) ✅ |
+| **Built** | Terminal bank: PIN login (3 tries), 3 accounts, deposit, withdraw, transfer, history with balance after each entry, change PIN, ₹2000 daily cash limit, Savings keeps ₹500 |
+| **Code** | [`src/Banking_System/`](src/Banking_System/) |
+| **Video** | [`assets/banking_system_demo.mp4`](assets/banking_system_demo.mp4) |
+| **Learned** | `const` vs `let mut`, arrays vs `Vec`, `usize`, `&mut` + `*`, `bool` returns, match guards, `format!` + `push`, `.iter().enumerate()`, `if`/`else` as a value, first closure |
+| **Angle** | LinkedIn: series format (Part 1 → 4 recap, built / learned / takeaway / progress). Takeaway + X hook: "I made the PIN a const, then added Change PIN" |
+
+### LinkedIn
+
+```text
+🦀 Learning Rust | Part 4: I built a bank 🏦
+
+Part 1 → Guessing Game 🎯 (input, match)
+Part 2 → Temperature Converter 🌡️ (functions)
+Part 3 → Loops & FizzBuzz 🔁 (for, while)
+Part 4 → my first program that has to protect something: money 💰
+
+🎮 What I built
+"Rusty Bank" in the terminal: PIN login (3 tries, then the card is blocked), 3 accounts, deposit, withdraw, transfer, transaction history and Change PIN.
+Plus two real bank rules: a ₹2000 daily cash limit, and Savings must always keep ₹500 (demo video 👇)
+
+🧠 What I learned
+✅ &mut lets a function change MY data, and it shows right in the function signature. Only 2 of my 9 functions can touch money.
+✅ * follows the borrow to the real value. When I left it out, the compiler drew a + exactly where the * should go
+✅ Arrays [f64; 3] vs Vec<String>: fixed accounts, growing history
+✅ format! + push() to log every transaction with the balance after it
+✅ if / else can return a value, so no ternary needed
+✅ |c| c.is_ascii_digit(): my first closure, to check a new PIN is 4 digits
+
+💡 Biggest takeaway
+I made the PIN a const. Then I added "Change PIN"... and Rust refused. A const can never change, so it had to become let mut pin.
+Small thing, but it made me think hard about what in my program is truly fixed and what isn't.
+
+Also: a transfer is just withdraw() + deposit(). Zero new maths.
+
+📈 Progress: Part 1 ✅ → Part 2 ✅ → Part 3 ✅ → Part 4 ✅ → Part 5 (collections) is next!
+
+💻 Code + line-by-line explanations (plus 9 real compiler errors I triggered on purpose): https://github.com/vatsalpatil/rust-learning-journey
+
+What would you add to a terminal bank? I'm saving the best ideas for the Part 11 upgrade with structs 👇
+
+#Rust #RustLang #LearningInPublic #100DaysOfCode #Programming #SoftwareDevelopment
+```
+
+### X
+
+```text
+Learning Rust | Part 4 🏦 Rusty Bank: 3 accounts, transfers, history, a ₹2000 daily limit.
+
+I made the PIN a const. Then added "Change PIN"... Rust: a const can never change 😅 It became let mut pin.
+
+https://github.com/vatsalpatil/rust-learning-journey
+
+#RustLang #LearningInPublic
+```
+
+---
+
 ## Part 3: Loops Playground (Multiplication Table & FizzBuzz) 🔁
 
 | | |
