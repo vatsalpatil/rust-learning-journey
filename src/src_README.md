@@ -8,5 +8,6 @@ All lesson source code. Each lesson has its own folder with one `.rs` file and a
 | 1 | [Guessing_Game](Guessing_Game/) | `guessing_game` |
 | 2 | [Temperature_Converter](Temperature_Converter/) | `temperature_converter` |
 | 3 | [Loops_FizzBuzz](Loops_FizzBuzz/) | `loops_fizzbuzz` |
+| 4 | [Banking_System](Banking_System/) | `banking_system` |
 
 `main.rs` is the default Cargo stub, not a lesson.

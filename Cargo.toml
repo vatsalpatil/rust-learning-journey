@@ -21,3 +21,7 @@ path = "src/Temperature_Converter/Temperature_Converter.rs"
 [[bin]]
 name = "loops_fizzbuzz"
 path = "src/Loops_FizzBuzz/Loops_FizzBuzz.rs"
+
+[[bin]]
+name = "banking_system"
+path = "src/Banking_System/Banking_System.rs"

@@ -4,6 +4,29 @@ Rust programs I write while learning the language, for fun and out of curiosity.
 
 📍 **What's next:** see the step-by-step [LEARNING_PLAN.md](LEARNING_PLAN.md).
 
+## Part 4: Simple Banking System 🏦
+
+https://github.com/vatsalpatil/rust-learning-journey/raw/main/assets/banking_system_demo.mp4
+
+"Rusty Bank": log in with a PIN (3 tries), then manage 3 accounts (Savings, Current, Salary): check balances, deposit, withdraw, transfer between accounts, see the transaction history (with the balance after each one) and change the PIN. Rules: ₹2000 daily cash limit, and Savings must keep ₹500.
+
+**Concepts covered**
+- `const` values (the PIN, the attempt limit, the account names)
+- Arrays `[f64; 3]` for the balances, and `usize` indexes
+- `Vec<String>` + `.push()` + `format!` for the transaction history, `.iter().enumerate()` to print it
+- Lending one balance with `&mut balances[i]` so a function can change it, and `*` to reach it
+- Functions that return `bool`, `!` (not), `if` guards inside `match`
+- Transfer = `withdraw` + `deposit` reused; no negative amounts, no overdraft
+- Why the PIN is `let mut`, not `const`; checking a PIN with `.chars().all(...)`
+- `if / else` that gives back a value (the minimum balance rule)
+
+**Run it** (starting PIN: `1234`)
+```bash
+cargo run --bin banking_system
+```
+
+Source: [`src/Banking_System/Banking_System.rs`](src/Banking_System/Banking_System.rs)
+
 ## Part 3: Multiplication Table & FizzBuzz 🔁
 
 https://github.com/vatsalpatil/rust-learning-journey/raw/main/assets/loops_fizzbuzz_demo.mp4

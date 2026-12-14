@@ -22,7 +22,7 @@ Tick each box when it's done ✅
 | ✅ | 1 | Guessing Game | `let`/`mut`, input, `parse`, `match`, `Result`, `loop` |
 | ✅ | 2 | Temperature Converter (°C ↔ °F) | Number types (`i32`, `f64`), maths, `if / else`, writing your own **functions** with inputs and return values |
 | ✅ | 3 | Multiplication Table & FizzBuzz | `for` loops, ranges (`1..=10`), `while`, the `%` operator |
-| ⬜ | 4 | Simple Calculator | `match` on text (`"+"`, `"-"`), `char`, handling divide-by-zero |
+| ✅ | 4 | Simple Banking System (PIN + change PIN, 3 accounts, deposit, withdraw, transfer, history, daily limit, minimum balance) | `const`, arrays, a first look at `Vec` and `format!`, `&mut` parameters and `*`, functions returning `bool`, `match` guards |
 
 **Challenge for Stage 1:** add a "play again? (y/n)" question to the Guessing Game, and count how many guesses it took.
 
@@ -48,7 +48,7 @@ Tick each box when it's done ✅
 | ✅ | Part | Program | What you'll learn |
 |---|---|---|---|
 | ⬜ | 10 | Rectangle Calculator | `struct`, `impl`, methods (`&self`), `#[derive(Debug)]` |
-| ⬜ | 11 | Bank Account | `struct` + methods that change data (`&mut self`), returning `Result` for errors like "not enough money" |
+| ⬜ | 11 | Bank Account (upgrade of Part 4) | `struct` + methods that change data (`&mut self`), returning `Result` for errors like "not enough money" |
 | ⬜ | 12 | Traffic Light / Shapes | `enum` with data, `match` on enums, `Option` (`Some` / `None`) |
 
 ## Stage 5: Organising and handling errors properly

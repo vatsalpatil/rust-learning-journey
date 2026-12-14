@@ -16,6 +16,7 @@
   | 1 | `guessing_game` | `src/Guessing_Game/Guessing_Game.rs` | `mut`, stdin, `rand` crate, `parse` + `match` on `Result`, shadowing, `Ordering`, `loop`/`continue`/`break` |
   | 2 | `temperature_converter` | `src/Temperature_Converter/Temperature_Converter.rs` | own functions (params, return), reusing functions, `f64`, `if`/`else if`, `&&`/`||`, `matches!`, tuples, `unreachable!()`, `{:.2}` |
   | 3 | `loops_fizzbuzz` | `src/Loops_FizzBuzz/Loops_FizzBuzz.rs` | `for` + ranges (`..=` vs `..`), `while`, `%`, `.rev()`, `print!`, `-=`, `return` in a loop, `{:>4}` |
+  | 4 | `banking_system` | `src/Banking_System/Banking_System.rs` | `const`, arrays `[T; N]`, `Vec<String>` + `push` + `format!`, `usize` indexes, `&mut balances[i]` + `*`, `bool` returns, `!`, `match` guards, `.iter().enumerate()`, `.chars().all()` closure, `if`/`else` as a value, `{:<8}` |
 
 - Run a lesson: `cargo run --bin <binary>`
 - `src/main.rs` is the default Cargo stub, not a lesson.
