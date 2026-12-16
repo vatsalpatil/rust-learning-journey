@@ -25,3 +25,7 @@ path = "src/Loops_FizzBuzz/Loops_FizzBuzz.rs"
 [[bin]]
 name = "banking_system"
 path = "src/Banking_System/Banking_System.rs"
+
+[[bin]]
+name = "chess_game"
+path = "src/Chess_Game/Chess_Game.rs"

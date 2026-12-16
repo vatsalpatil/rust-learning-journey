@@ -26,6 +26,14 @@ Tick each box when it's done ✅
 
 **Challenge for Stage 1:** add a "play again? (y/n)" question to the Guessing Game, and count how many guesses it took.
 
+## ⭐ Bonus jump: Part 5
+
+| ✅ | Part | Program | What you'll learn |
+|---|---|---|---|
+| ✅ | 5 | Rust Chess (two players, every rule, coloured terminal UI) | A preview of Stages 4 and 5: `struct`, `enum`, `impl`, `Option`, `#[derive]`, closures, modules across 5 files, `#[test]`. The parts below go back and study each idea slowly. |
+
+> The numbers below shift by one: the next part is **Part 6**.
+
 ## Stage 2: Collections (storing many values)
 
 | ✅ | Part | Program | What you'll learn |

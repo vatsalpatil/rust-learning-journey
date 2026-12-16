@@ -17,6 +17,7 @@
   | 2 | `temperature_converter` | `src/Temperature_Converter/Temperature_Converter.rs` | own functions (params, return), reusing functions, `f64`, `if`/`else if`, `&&`/`||`, `matches!`, tuples, `unreachable!()`, `{:.2}` |
   | 3 | `loops_fizzbuzz` | `src/Loops_FizzBuzz/Loops_FizzBuzz.rs` | `for` + ranges (`..=` vs `..`), `while`, `%`, `.rev()`, `print!`, `-=`, `return` in a loop, `{:>4}` |
   | 4 | `banking_system` | `src/Banking_System/Banking_System.rs` | `const`, arrays `[T; N]`, `Vec<String>` + `push` + `format!`, `usize` indexes, `&mut balances[i]` + `*`, `bool` returns, `!`, `match` guards, `.iter().enumerate()`, `.chars().all()` closure, `if`/`else` as a value, `{:<8}` |
+  | 5 | `chess_game` | `src/Chess_Game/` (`Chess_Game.rs` + `piece.rs`, `board.rs`, `moves.rs`, `ui.rs`) | modules (`mod`/`pub`/`use crate::`), `struct`, `enum` (with data), `impl` + `&self`/`&mut self`, `#[derive]` `Copy` vs `Clone`, `Option` (`if let`, `let else`, `matches!`), closures (`retain`/`filter`/`map`/`find`/`collect`), slices, ANSI colours, `#[test]` perft |
 
 - Run a lesson: `cargo run --bin <binary>`
 - `src/main.rs` is the default Cargo stub, not a lesson.

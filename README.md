@@ -4,6 +4,29 @@ Rust programs I write while learning the language, for fun and out of curiosity.
 
 📍 **What's next:** see the step-by-step [LEARNING_PLAN.md](LEARNING_PLAN.md).
 
+## Part 5: Rust Chess ♜
+
+https://github.com/vatsalpatil/rust-learning-journey/raw/main/assets/chess_game_demo.mp4
+
+A complete two-player chess game in the terminal: coloured board, side panel (turn, captured pieces, material, move list), and every official rule: check, checkmate, stalemate, castling, en passant and promotion. Plus `moves e2` to light up where a piece can go, and `undo`. The rules are verified with standard perft move-count tests.
+
+**Concepts covered**
+- Splitting a program into **modules**: `piece.rs`, `board.rs`, `moves.rs`, `ui.rs` (`mod`, `pub`, `use crate::`)
+- Your own types: `struct`, `enum` (including enums that carry data), `impl` with `&self` / `&mut self` methods
+- `#[derive(Clone, Copy, PartialEq, Debug)]`, and why `Piece` is `Copy` but `Board` is only `Clone`
+- `Option` everywhere: `if let`, `let ... else`, `matches!` with guards, `unwrap_or`, `and_then`
+- Closures with `.retain`, `.filter`, `.map`, `.find`, `.collect`, plus slices `&[T]`
+- ANSI escape codes for a 24-bit colour terminal UI
+- Unit tests with `#[test]` and perft
+
+**Run it**
+```bash
+cargo run --bin chess_game
+cargo test --release --bin chess_game   # rule tests
+```
+
+Deep dive: [`src/Chess_Game/Chess_Game_README.md`](src/Chess_Game/Chess_Game_README.md)
+
 ## Part 4: Simple Banking System 🏦
 
 https://github.com/vatsalpatil/rust-learning-journey/raw/main/assets/banking_system_demo.mp4
