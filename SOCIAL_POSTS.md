@@ -8,6 +8,68 @@ A log of everything I've built and learned, as posted on LinkedIn and X. Newest 
 
 ---
 
+## Part 5: Rust Chess ♜
+
+| | |
+|---|---|
+| **Posted** | 2026-12-17 on [LinkedIn](https://www.linkedin.com/in/vatsal-patil-799330192/recent-activity/all/) ✅ and [X](https://x.com/VatsalPatil1308/status/2133394894983246202) ✅ |
+| **Built** | Two-player terminal chess with every rule (check, mate, stalemate, castling, en passant, promotion), coloured board, side panel, `moves e2` hints, undo |
+| **Code** | [`src/Chess_Game/`](src/Chess_Game/) |
+| **Video** | [`assets/chess_game_demo.mp4`](assets/chess_game_demo.mp4) |
+| **Learned** | modules across 5 files, `struct`, `enum` with data, `impl`, `Copy` vs `Clone`, `Option`, closures, legal moves via "try it on a copy", perft tests |
+| **Angle** | LinkedIn: series format (Part 1 → 5 recap), takeaway = the terminal's minimum-contrast setting recolouring White's pieces. X: same bug as the hook |
+
+### LinkedIn
+
+```text
+🦀 Learning Rust | Part 5: I built chess in the terminal ♜
+
+Part 1 → Guessing Game 🎯
+Part 2 → Temperature Converter 🌡️
+Part 3 → Loops & FizzBuzz 🔁
+Part 4 → Rusty Bank 🏦
+Part 5 → I skipped ahead and built something way bigger than I'm "ready" for: a full chess game ♟️
+
+🎮 What I built
+Two-player chess with every official rule: check, checkmate, stalemate, castling, en passant and promotion. A coloured board, captured pieces, a move list, undo, and "moves e2" lights up where a piece can go (demo video 👇)
+
+🧠 What I learned
+✅ Splitting code into modules: 5 files, each with one job (pieces, board, rules, drawing, game loop)
+✅ struct and enum: a Color is White or Black, nothing else. Forget one in a match and it won't compile
+✅ Enums can carry data: Command::Move(from, to, promotion)
+✅ Option instead of null: an empty square is None, not a crash waiting to happen
+✅ Copy vs Clone: a Piece copies for free, a whole Board needs an explicit .clone()
+✅ The simplest way to find legal moves: try each move on a copy of the board, and throw away the ones that leave your own king in check
+✅ My first tests: 4 "perft" tests count every possible game a few moves deep, and they match the official numbers exactly (197,281 positions after 4 moves)
+
+💡 Biggest takeaway
+The hardest bug had nothing to do with Rust.
+Half of White's pieces showed up black. The code was right. My terminal has a "minimum contrast" setting that quietly recolours text that's too close in brightness to its background, so it kept "fixing" my white pieces on the light squares 😅
+The fix: two shades of blue with the same brightness. Now every piece keeps its colour.
+
+📈 Progress: Part 1 ✅ → 2 ✅ → 3 ✅ → 4 ✅ → 5 ✅ → Part 6 (back to basics: collections) is next!
+
+💻 Code + line-by-line explanations: https://github.com/vatsalpatil/rust-learning-journey
+
+Chess players: should my first computer opponent play random moves, or always grab the biggest piece it can? 👇
+
+#Rust #RustLang #LearningInPublic #100DaysOfCode #Programming #Chess
+```
+
+### X
+
+```text
+Learning Rust | Part 5 ♜ Terminal chess with every rule: castling, en passant, promotion.
+
+Weirdest bug: half my white pieces showed up black. The code was fine. My terminal was "fixing" low-contrast text 😅
+
+https://github.com/vatsalpatil/rust-learning-journey
+
+#RustLang #LearningInPublic
+```
+
+---
+
 ## Part 4: Rusty Bank (Simple Banking System) 🏦
 
 | | |
