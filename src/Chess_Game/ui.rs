@@ -181,9 +181,19 @@ fn panel_lines(board: &Board, log: &[String]) -> Vec<String> {
     }
     p.push(String::new());
 
-    // Help.
-    p.push(format!("{}Type a move:{} e2 e4  {}or{} e2e4", GREY, RESET, GREY, RESET));
-    p.push(format!("{}Commands:{}    moves e2 · undo · help · quit", GREY, RESET));
+    // How to play: each command next to what it does.
+    // `{:<10}` pads the command to 10 characters so the explanations line up.
+    p.push(format!("{}{}How to play{}", BOLD, GOLD, RESET));
+    let commands = [
+        ("e2 e4", "move the piece on e2 to e4"),
+        ("moves e2", "show where the piece on e2 can go"),
+        ("undo", "take back the last move"),
+        ("help", "castling, promotion, more"),
+        ("quit", "end the game"),
+    ];
+    for (cmd, what) in commands {
+        p.push(format!("  {}{:<10}{}{}{}{}", GOLD, cmd, RESET, GREY, what, RESET));
+    }
     p
 }
 

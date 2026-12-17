@@ -56,7 +56,7 @@ fn main() {
     let mut log: Vec<String> = Vec::new(); // "♞g1-f3", "♟e7-e5", ...
     let mut last_move: Option<Move> = None; // highlighted on the board
     let mut hints: Vec<Square> = Vec::new(); // green squares after "moves e2"
-    let mut message = ui::info("White moves first. Type a move like  e2 e4  (or  help).");
+    let mut message = ui::info("White moves first. Try  e2 e4  to move a pawn.");
 
     // --- The game loop ------------------------------------------------------
     loop {
