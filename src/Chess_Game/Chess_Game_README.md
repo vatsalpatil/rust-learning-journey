@@ -23,7 +23,7 @@ A complete **two-player chess game in the terminal**, with a coloured board, a s
 
   ★ CHECKMATE! White wins ★
 ```
-*(In the real terminal the squares are light and dark blue, the last move is gold and a king in check turns red.)*
+*(In the real terminal the squares are steel and sky blue, the last move is gold and a king in check turns red.)*
 
 > **Why chess for Part 5?** It's a big jump from the banking system, and on purpose. Chess *needs* the ideas that come next in Rust: your own types (`struct`, `enum`), `Option`, methods, and splitting code into files. Every one of those shows up here for a real reason, not as an exercise.
 
@@ -624,10 +624,12 @@ let colour = if in_check_king { CHECK }
 
 The cause wasn't Rust at all. Terminals such as VS Code's (and the terminal panel in the Claude app) have a **"minimum contrast ratio"** setting, 4.5 by default. When text is too close in brightness to its background, the terminal **secretly recolours the text** so it's readable. White on the light-blue square has a contrast of only **2.4**, so the terminal darkened those pieces.
 
-I tried a sand/slate board with equal brightness on every square, which fixes it, but the blue board simply looks better. So the blue board stays, and the fix lives in the terminal settings:
+**The fix:** every square has the *same medium brightness*, chosen so both pure white and pure black pieces have a contrast above 4.5 on it. The light and dark squares now differ by **shade** (steel blue vs sky blue) instead of by brightness. The highlights (gold last move, green hints, red check) follow the same rule. (A sand/slate version worked too, but blue looked better.)
 
-- **VS Code:** Settings → search `minimum contrast ratio` → set **Terminal › Integrated: Minimum Contrast Ratio** to `1`.
-- **Windows Terminal:** doesn't recolour 24-bit colours, so the board shows as intended.
+```rust
+const LIGHT: (u8, u8, u8) = (98, 120, 139); // steel: 4.59 vs white, 4.58 vs black
+const DARK: (u8, u8, u8) = (60, 121, 181);  // sky:   4.57 vs white, 4.59 vs black
+```
 
 > **Lesson:** a program can be correct and still look wrong, because the environment it runs in changes things. Always test in the real terminal, not just in a screenshot.
 

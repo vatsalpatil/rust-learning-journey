@@ -37,19 +37,20 @@ fn fg((r, g, b): (u8, u8, u8)) -> String {
     format!("\x1b[38;2;{};{};{}m", r, g, b)
 }
 
-// Square colours: a light/dark slate-blue board.
-// Note: some terminals (VS Code, the Claude app's terminal panel) have a
-// "minimum contrast ratio" setting that recolours text that is too close in
-// brightness to its background. With it on, White's pieces on the light
-// squares may look dark. Set it to 1 to see the board exactly as intended
-// (see "Why the blue board?" in Chess_Game_README.md).
-const LIGHT: (u8, u8, u8) = (150, 170, 186);
-const DARK: (u8, u8, u8) = (98, 121, 140);
-const LAST_LIGHT: (u8, u8, u8) = (214, 184, 92); // last move, light square
-const LAST_DARK: (u8, u8, u8) = (184, 152, 64); // last move, dark square
-const CHECK: (u8, u8, u8) = (224, 72, 62); // king in check
-const HINT_LIGHT: (u8, u8, u8) = (128, 192, 128); // "you can move here"
-const HINT_DARK: (u8, u8, u8) = (92, 160, 98);
+// Square colours: a steel-blue and sky-blue board.
+// Many terminals (VS Code, the Claude app's terminal panel) have a "minimum
+// contrast ratio" setting: if text is too close in brightness to its
+// background, the terminal secretly recolours it. So every square here has
+// the SAME medium brightness (contrast above 4.5 with both pure white and pure
+// black), and light/dark squares differ by SHADE instead: steel vs sky.
+// That way White's pieces stay white and Black's stay black in every terminal.
+const LIGHT: (u8, u8, u8) = (98, 120, 139); // steel blue
+const DARK: (u8, u8, u8) = (60, 121, 181); // sky blue
+const LAST_LIGHT: (u8, u8, u8) = (140, 114, 38); // last move, gold
+const LAST_DARK: (u8, u8, u8) = (149, 111, 30);
+const CHECK: (u8, u8, u8) = (218, 57, 47); // king in check
+const HINT_LIGHT: (u8, u8, u8) = (79, 128, 79); // "you can move here"
+const HINT_DARK: (u8, u8, u8) = (66, 132, 74);
 
 /// Clear the screen and move the cursor to the top-left corner.
 pub fn clear_screen() {
@@ -119,10 +120,10 @@ fn board_lines(board: &Board, last: Option<Move>, hints: &[Square]) -> Vec<Strin
             // What to print inside the square: a piece, a hint dot, or a space.
             let cell = match board.get(sq) {
                 Some(p) => {
-                    let ink = if p.color == Color::White { (255, 255, 255) } else { (25, 25, 30) };
+                    let ink = if p.color == Color::White { (255, 255, 255) } else { (0, 0, 0) };
                     format!("{}{}{}", BOLD, fg(ink), p.symbol())
                 }
-                None if hints.contains(&sq) => format!("{}•", fg((20, 60, 25))),
+                None if hints.contains(&sq) => format!("{}•", fg((0, 0, 0))),
                 None => " ".to_string(),
             };
             line.push_str(&format!("{} {} {}", bg(colour), cell, RESET));
