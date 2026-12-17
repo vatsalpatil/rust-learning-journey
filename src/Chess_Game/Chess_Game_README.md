@@ -23,7 +23,7 @@ A complete **two-player chess game in the terminal**, with a coloured board, a s
 
   ★ CHECKMATE! White wins ★
 ```
-*(In the real terminal the squares are coloured, the last move is gold and a king in check turns red.)*
+*(In the real terminal the squares are sand and slate, the last move is gold and a king in check turns red.)*
 
 > **Why chess for Part 5?** It's a big jump from the banking system, and on purpose. Chess *needs* the ideas that come next in Rust: your own types (`struct`, `enum`), `Option`, methods, and splitting code into files. Every one of those shows up here for a real reason, not as an exercise.
 
@@ -617,9 +617,23 @@ let colour = if in_check_king { CHECK }
 
 `(row + col) % 2` decides light or dark, the same `%` from FizzBuzz in Part 3.
 
-### Why the slate-blue board?
+### Why sand and slate squares? (a real bug story 🐛)
 
-The first version used classic wood colours, and the **white pieces disappeared on the cream squares**. A terminal can't draw an outline around a character, so the fix was a mid-tone board, where both near-white and near-black pieces stand out. Both sides also use the *solid* symbols (♚♛♜), painted white or black, because the hollow ones (♔♕♖) look faint at terminal size.
+1. The first version used classic **wood** colours, and the white pieces almost disappeared on the cream squares.
+2. The second version used a **light/dark blue** board. In the demo video it looked great, but on a real terminal, **half of White's pieces showed up dark**: the ones on light squares.
+
+The cause wasn't Rust at all. Terminals such as VS Code's (and the terminal panel in the Claude app) have a **"minimum contrast ratio"** setting, 4.5 by default. When text is too close in brightness to its background, the terminal **secretly recolours the text** so it's readable. White on a light-blue square had a contrast of only **2.4**, so the terminal darkened those pieces.
+
+**The fix:** every square has the *same medium brightness*, chosen so both pure white and pure black pieces have a contrast above 4.5 on it. Light and dark squares now differ by **colour** (warm sand vs cool slate) instead of by brightness. Highlights (gold last move, green hints, red check) follow the same rule.
+
+```rust
+const LIGHT: (u8, u8, u8) = (128, 117, 93); // sand:  4.55 vs white, 4.62 vs black
+const DARK: (u8, u8, u8) = (102, 119, 140); // slate: 4.58 vs white, 4.58 vs black
+```
+
+Both sides use the *solid* symbols (♚♛♜), painted white or black, because the hollow ones (♔♕♖) look faint at terminal size.
+
+> **Lesson:** a program can be correct and still look wrong, because the environment it runs in changes things. Always test in the real terminal, not just in a screenshot.
 
 ## Board and panel side by side
 

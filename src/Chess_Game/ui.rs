@@ -37,15 +37,20 @@ fn fg((r, g, b): (u8, u8, u8)) -> String {
     format!("\x1b[38;2;{};{};{}m", r, g, b)
 }
 
-// Square colours: a slate-blue board. Mid-tone squares let BOTH the white
-// and the near-black pieces stand out (white pieces vanish on cream squares).
-const LIGHT: (u8, u8, u8) = (150, 170, 186);
-const DARK: (u8, u8, u8) = (98, 121, 140);
-const LAST_LIGHT: (u8, u8, u8) = (214, 184, 92); // last move, light square
-const LAST_DARK: (u8, u8, u8) = (184, 152, 64); // last move, dark square
-const CHECK: (u8, u8, u8) = (224, 72, 62); // king in check
-const HINT_LIGHT: (u8, u8, u8) = (128, 192, 128); // "you can move here"
-const HINT_DARK: (u8, u8, u8) = (92, 160, 98);
+// Square colours. Many terminals (VS Code, Claude's terminal panel) have a
+// "minimum contrast" setting: if text is too close in brightness to its
+// background, the terminal secretly recolours it. Our first board had bright
+// light squares, so White's pieces on them were turned dark!
+// The fix: every square has the SAME medium brightness (contrast above 4.5
+// with both pure white and pure black), and light/dark squares differ by
+// COLOUR instead: warm sand vs cool slate.
+const LIGHT: (u8, u8, u8) = (128, 117, 93); // sand
+const DARK: (u8, u8, u8) = (102, 119, 140); // slate
+const LAST_LIGHT: (u8, u8, u8) = (140, 114, 38); // last move, gold
+const LAST_DARK: (u8, u8, u8) = (149, 111, 30);
+const CHECK: (u8, u8, u8) = (218, 57, 47); // king in check
+const HINT_LIGHT: (u8, u8, u8) = (79, 128, 79); // "you can move here"
+const HINT_DARK: (u8, u8, u8) = (66, 132, 74);
 
 /// Clear the screen and move the cursor to the top-left corner.
 pub fn clear_screen() {
@@ -115,10 +120,10 @@ fn board_lines(board: &Board, last: Option<Move>, hints: &[Square]) -> Vec<Strin
             // What to print inside the square: a piece, a hint dot, or a space.
             let cell = match board.get(sq) {
                 Some(p) => {
-                    let ink = if p.color == Color::White { (255, 255, 255) } else { (25, 25, 30) };
+                    let ink = if p.color == Color::White { (255, 255, 255) } else { (0, 0, 0) };
                     format!("{}{}{}", BOLD, fg(ink), p.symbol())
                 }
-                None if hints.contains(&sq) => format!("{}•", fg((20, 60, 25))),
+                None if hints.contains(&sq) => format!("{}•", fg((0, 0, 0))),
                 None => " ".to_string(),
             };
             line.push_str(&format!("{} {} {}", bg(colour), cell, RESET));
