@@ -89,3 +89,7 @@ path = "src/Unit_Tests/Unit_Tests.rs"
 [[bin]]
 name = "mini_grep"
 path = "src/Mini_Grep/Mini_Grep.rs"
+
+[[bin]]
+name = "text_adventure"
+path = "src/Text_Adventure/Text_Adventure.rs"
