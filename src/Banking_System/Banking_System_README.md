@@ -152,8 +152,8 @@ let mut balances: [f64; 3] = [1000.0, 500.0, 2500.0];
 fn read_amount() -> f64 {
     loop {
         match read_input().parse::<f64>() {
-            Ok(amount) if amount > 0.0 => return amount,
-            Ok(_) => println!("The amount must be more than 0. Try again:"),
+            Ok(amount) if amount.is_finite() && amount > 0.0 => return amount,
+            Ok(_) => println!("The amount must be a normal number above 0. Try again:"),
             Err(_) => println!("Please type a number like 500 or 99.50:"),
         }
     }
@@ -164,9 +164,10 @@ fn read_amount() -> f64 {
 |---|---|
 | `-> f64` | Gives back a decimal number (money can have paise: `99.50`). |
 | `.parse::<f64>()` | "Turn the text into an `f64`." The `::<f64>` (nicknamed the **turbofish** 🐟) tells `parse` the type directly. |
-| `Ok(amount) if amount > 0.0` | A **match guard**: "it's a number **and** it's bigger than 0". Only then does this arm run. |
+| `Ok(amount) if ... && amount > 0.0` | A **match guard**: "it's a number **and** it's bigger than 0". Only then does this arm run. |
+| `amount.is_finite()` | "Is it a normal number?" The text `inf` (infinity) is a valid `f64` and is bigger than 0, so without this check you could deposit **₹inf**. (A real bug in the first version, found while building Part 6.) |
 | `=> return amount` | Give the amount back and leave the function (Part 3's trick). |
-| `Ok(_)` | "A number, but the guard failed" (0 or negative). |
+| `Ok(_)` | "A number, but the guard failed" (0, negative, `inf` or `NaN`). |
 | `Err(_)` | Not a number at all, like `abc`. |
 
 Rust checks the arms **top to bottom**, so the guarded arm must come first.
@@ -284,7 +285,7 @@ Compare with a copy:
 
 Changing that copy would change nothing in `main`. That's why `explain_refusal` (which only reads) takes a copy, and `deposit` (which writes) takes `&mut`.
 
-**Rust's safety rule:** while `deposit` holds the `&mut` arrow, **nobody else** may read or change that balance. Only one writer at a time. That's how Rust prevents two pieces of code from changing the same data at once. You'll explore this fully in Stage 3 (Parts 8–9).
+**Rust's safety rule:** while `deposit` holds the `&mut` arrow, **nobody else** may read or change that balance. Only one writer at a time. That's how Rust prevents two pieces of code from changing the same data at once. You'll explore this fully in Stage 3 (Parts 9–10).
 
 
 ## New idea 7: `withdraw` returns `bool`, and the minimum balance rule
@@ -768,4 +769,4 @@ Three wrong PINs at login instead:
 4. 🤔 Change the PIN to `5678`, quit and run again. Which PIN works now, and why? (Hint: where does the program keep the new PIN?)
 5. 🤔 Deposit `0.1`, then `0.2`. Is the balance exactly what you expect? (Hint: search "floating point 0.1 + 0.2". This is why real banks store money as whole **paise** in an integer.)
 
-> 🔜 In **Part 11** we'll rebuild this bank with a `struct BankAccount` (name + balance + minimum + history in one box) and methods like `savings.withdraw(500.0)`.
+> 🔜 In **Part 12** we'll rebuild this bank with a `struct BankAccount` (name + balance + minimum + history in one box) and methods like `savings.withdraw(500.0)`.

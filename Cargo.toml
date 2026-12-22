@@ -29,3 +29,7 @@ path = "src/Banking_System/Banking_System.rs"
 [[bin]]
 name = "chess_game"
 path = "src/Chess_Game/Chess_Game.rs"
+
+[[bin]]
+name = "number_stats"
+path = "src/Number_Stats/Number_Stats.rs"

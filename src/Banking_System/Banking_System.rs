@@ -132,11 +132,14 @@ fn read_amount() -> f64 {
             // `amount` is a new box holding the number from inside `Ok(...)`.
             // `return amount` gives the number back AND leaves the function,
             // which also ends the `loop`.
-            Ok(amount) if amount > 0.0 => return amount,
+            //
+            // Why `.is_finite()`? The text "inf" (infinity) is a VALID f64, and it
+            // is bigger than 0. Without this check you could deposit ₹inf!
+            Ok(amount) if amount.is_finite() && amount > 0.0 => return amount,
 
-            // Reached only if the guard above failed: it IS a number, but 0 or
-            // negative. `_` = "there's a value here, but I don't need it".
-            Ok(_) => println!("The amount must be more than 0. Try again:"),
+            // Reached only if the guard above failed: it IS a number, but 0,
+            // negative, infinite or NaN ("not a number"). `_` = "there's a value here, but I don't need it".
+            Ok(_) => println!("The amount must be a normal number above 0. Try again:"),
 
             // Not a number at all ("abc", "", "5o0"). The loop goes round again.
             Err(_) => println!("Please type a number like 500 or 99.50:"),
