@@ -1,0 +1,5 @@
+Rust is a systems language.
+It has no garbage collector.
+The compiler checks every borrow.
+rust the metal is something else.
+A crab called Ferris is the mascot of Rust.

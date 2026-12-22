@@ -85,3 +85,7 @@ path = "src/Lifetimes_Lab/Lifetimes_Lab.rs"
 [[bin]]
 name = "unit_tests"
 path = "src/Unit_Tests/Unit_Tests.rs"
+
+[[bin]]
+name = "mini_grep"
+path = "src/Mini_Grep/Mini_Grep.rs"
