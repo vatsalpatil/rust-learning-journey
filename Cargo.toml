@@ -53,3 +53,7 @@ path = "src/Text_Tools/Text_Tools.rs"
 [[bin]]
 name = "rectangle_calculator"
 path = "src/Rectangle_Calculator/Rectangle_Calculator.rs"
+
+[[bin]]
+name = "bank_account"
+path = "src/Bank_Account/Bank_Account.rs"
