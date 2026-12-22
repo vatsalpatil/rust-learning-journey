@@ -65,3 +65,7 @@ path = "src/Shapes/Shapes.rs"
 [[bin]]
 name = "todo_list"
 path = "src/Todo_List/Todo_List.rs"
+
+[[bin]]
+name = "todo_file"
+path = "src/Todo_File/Todo_File.rs"
