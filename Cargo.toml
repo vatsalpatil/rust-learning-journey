@@ -37,3 +37,7 @@ path = "src/Number_Stats/Number_Stats.rs"
 [[bin]]
 name = "word_counter"
 path = "src/Word_Counter/Word_Counter.rs"
+
+[[bin]]
+name = "shopping_list"
+path = "src/Shopping_List/Shopping_List.rs"
