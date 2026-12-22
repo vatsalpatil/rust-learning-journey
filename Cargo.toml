@@ -73,3 +73,7 @@ path = "src/Todo_File/Todo_File.rs"
 [[bin]]
 name = "student_grades"
 path = "src/Student_Grades/Student_Grades.rs"
+
+[[bin]]
+name = "largest_finder"
+path = "src/Largest_Finder/Largest_Finder.rs"
