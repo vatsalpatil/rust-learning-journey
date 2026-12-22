@@ -49,3 +49,7 @@ path = "src/Ownership_Playground/Ownership_Playground.rs"
 [[bin]]
 name = "text_tools"
 path = "src/Text_Tools/Text_Tools.rs"
+
+[[bin]]
+name = "rectangle_calculator"
+path = "src/Rectangle_Calculator/Rectangle_Calculator.rs"
