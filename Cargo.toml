@@ -41,3 +41,7 @@ path = "src/Word_Counter/Word_Counter.rs"
 [[bin]]
 name = "shopping_list"
 path = "src/Shopping_List/Shopping_List.rs"
+
+[[bin]]
+name = "ownership_playground"
+path = "src/Ownership_Playground/Ownership_Playground.rs"
