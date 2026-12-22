@@ -45,3 +45,7 @@ path = "src/Shopping_List/Shopping_List.rs"
 [[bin]]
 name = "ownership_playground"
 path = "src/Ownership_Playground/Ownership_Playground.rs"
+
+[[bin]]
+name = "text_tools"
+path = "src/Text_Tools/Text_Tools.rs"
