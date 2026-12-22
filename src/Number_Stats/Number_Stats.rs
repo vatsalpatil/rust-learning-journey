@@ -277,3 +277,36 @@ fn main() {
         }
     }
 }
+
+// ===========================================================================
+// TESTS, added in Part 19. Run: cargo test --bin number_stats
+// ===========================================================================
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn an_empty_list_has_no_statistics() {
+        assert_eq!(mean(&[]), None);
+        assert_eq!(std_dev(&[1.0]), None); // one number has no spread
+        assert_eq!(percentile(&[], 0.5), None);
+    }
+
+    #[test]
+    fn mean_and_std() {
+        assert_eq!(mean(&[2.0, 4.0, 6.0]), Some(4.0));
+        assert_eq!(std_dev(&[2.0, 4.0, 6.0]), Some(2.0));
+    }
+
+    #[test]
+    fn the_median_can_fall_between_two_numbers() {
+        assert_eq!(percentile(&[1.0, 2.0, 3.0, 4.0], 0.5), Some(2.5));
+    }
+
+    #[test]
+    fn sorting_leaves_the_original_alone() {
+        let numbers = [3.0, 1.0, 2.0];
+        assert_eq!(sorted_copy(&numbers), [1.0, 2.0, 3.0]);
+        assert_eq!(numbers, [3.0, 1.0, 2.0]);
+    }
+}

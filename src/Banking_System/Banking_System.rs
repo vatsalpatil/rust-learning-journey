@@ -543,3 +543,39 @@ fn main() {
         }
     }
 }
+
+// ===========================================================================
+// TESTS, added in Part 19. Run: cargo test --bin banking_system
+// ===========================================================================
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_withdrawal_takes_the_money() {
+        let mut balance = 1000.0;
+        assert!(withdraw(&mut balance, 400.0, 500.0));
+        assert_eq!(balance, 600.0);
+    }
+
+    #[test]
+    fn a_refused_withdrawal_changes_nothing() {
+        let mut balance = 1000.0;
+        assert!(!withdraw(&mut balance, 600.0, 500.0));
+        assert_eq!(balance, 1000.0);
+    }
+
+    #[test]
+    fn only_savings_has_a_minimum() {
+        assert_eq!(minimum_balance(SAVINGS), 500.0);
+        assert_eq!(minimum_balance(1), 0.0);
+    }
+
+    #[test]
+    fn a_pin_is_exactly_four_digits() {
+        assert!(is_valid_pin("0042"));
+        for bad in ["", "123", "12345", "12a4", "-123"] {
+            assert!(!is_valid_pin(bad), "{bad} should be refused");
+        }
+    }
+}

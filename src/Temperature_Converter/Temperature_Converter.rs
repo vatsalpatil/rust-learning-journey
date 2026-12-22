@@ -149,3 +149,33 @@ fn main() {
 }
 
 
+
+// ---------------------------------------------------------------------------
+// Tests, added in Part 19. Run: cargo test --bin temperature_converter
+// ---------------------------------------------------------------------------
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    // Decimals are never compared with ==, only "very close".
+    fn close(a: f64, b: f64) -> bool {
+        (a - b).abs() < 1e-9
+    }
+
+    #[test]
+    fn known_temperatures() {
+        assert!(close(celsius_to_fahrenheit(100.0), 212.0));
+        assert!(close(fahrenheit_to_celsius(32.0), 0.0));
+        assert!(close(celsius_to_kelvin(0.0), 273.15));
+        assert!(close(kelvin_to_fahrenheit(273.15), 32.0));
+    }
+
+    #[test]
+    fn there_and_back_again() {
+        for t in [-40.0, 0.0, 36.6, 1000.0] {
+            assert!(close(fahrenheit_to_celsius(celsius_to_fahrenheit(t)), t));
+            assert!(close(kelvin_to_celsius(celsius_to_kelvin(t)), t));
+            assert!(close(kelvin_to_fahrenheit(fahrenheit_to_kelvin(t)), t));
+        }
+    }
+}

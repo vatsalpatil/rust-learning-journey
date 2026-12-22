@@ -81,3 +81,7 @@ path = "src/Largest_Finder/Largest_Finder.rs"
 [[bin]]
 name = "lifetimes_lab"
 path = "src/Lifetimes_Lab/Lifetimes_Lab.rs"
+
+[[bin]]
+name = "unit_tests"
+path = "src/Unit_Tests/Unit_Tests.rs"
