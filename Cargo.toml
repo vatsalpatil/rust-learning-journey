@@ -77,3 +77,7 @@ path = "src/Student_Grades/Student_Grades.rs"
 [[bin]]
 name = "largest_finder"
 path = "src/Largest_Finder/Largest_Finder.rs"
+
+[[bin]]
+name = "lifetimes_lab"
+path = "src/Lifetimes_Lab/Lifetimes_Lab.rs"
