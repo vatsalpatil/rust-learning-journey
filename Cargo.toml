@@ -57,3 +57,7 @@ path = "src/Rectangle_Calculator/Rectangle_Calculator.rs"
 [[bin]]
 name = "bank_account"
 path = "src/Bank_Account/Bank_Account.rs"
+
+[[bin]]
+name = "shapes"
+path = "src/Shapes/Shapes.rs"
