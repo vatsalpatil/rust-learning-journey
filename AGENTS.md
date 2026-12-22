@@ -18,8 +18,25 @@
   | 3 | `loops_fizzbuzz` | `src/Loops_FizzBuzz/Loops_FizzBuzz.rs` | `for` + ranges (`..=` vs `..`), `while`, `%`, `.rev()`, `print!`, `-=`, `return` in a loop, `{:>4}` |
   | 4 | `banking_system` | `src/Banking_System/Banking_System.rs` | `const`, arrays `[T; N]`, `Vec<String>` + `push` + `format!`, `usize` indexes, `&mut balances[i]` + `*`, `bool` returns, `!`, `match` guards, `.iter().enumerate()`, `.chars().all()` closure, `if`/`else` as a value, `{:<8}` |
   | 5 | `chess_game` | `src/Chess_Game/` (`Chess_Game.rs` + `piece.rs`, `board.rs`, `moves.rs`, `ui.rs`) | modules (`mod`/`pub`/`use crate::`), `struct`, `enum` (with data), `impl` + `&self`/`&mut self`, `#[derive]` `Copy` vs `Clone`, `Option` (`if let`, `let else`, `matches!`), closures (`retain`/`filter`/`map`/`find`/`collect`), slices, ANSI colours, `#[test]` perft |
+  | 6 | `number_stats` | `src/Number_Stats/Number_Stats.rs` | `Vec` methods, slices `&[f64]` vs `&mut Vec`, `for &n in`, `Option` + `?` + `let else`, `.to_vec()`, `.sort_by` + `total_cmp`, `as`, `.is_finite()` |
+  | 7 | `word_counter` | `src/Word_Counter/Word_Counter.rs` | `HashMap`, `.entry().or_insert()`, `String` vs `&str`, `.trim_matches()`, `.sort_by().then()` |
+  | 8 | `shopping_list` | `src/Shopping_List/Shopping_List.rs` | `.split_once()`, `.position()`, `if let`, `while let`, matching a tuple, `.remove()`, end of input |
+  | 9 | `ownership_playground` | `src/Ownership_Playground/Ownership_Playground.rs` | ownership, move, `Copy` vs `.clone()`, `&` vs `&mut` rules, scope, `Drop` |
+  | 10 | `text_tools` | `src/Text_Tools/Text_Tools.rs` | string slices, returning `&str`, bytes vs `.chars()`, `.collect()`, `&mut String` |
+  | 11 | `rectangle_calculator` | `src/Rectangle_Calculator/Rectangle_Calculator.rs` | `struct`, `impl`, `&self`/`&mut self`, `Self`, constructor returning `Option`, `#[derive]`, slice patterns |
+  | 12 | `bank_account` | `src/Bank_Account/Bank_Account.rs` | private fields, `Result` + own error `enum`, `impl Display`, `?`, `map_err`, `checked_add`, money as `u64` paise |
+  | 13 | `shapes` | `src/Shapes/Shapes.rs` | `enum` with data, exhaustive `match`, `..` in patterns, `Option` as an enum |
+  | 14 | `todo_list` | `src/Todo_List/Todo_List.rs` + `task.rs`, `list.rs` | modules in separate files, `pub` vs private, `.retain()`, `.get_mut()`, `.checked_sub()` |
+  | 15 | `todo_file` | `src/Todo_File/Todo_File.rs` | `std::fs`, `?` on `Result`, own error type, `impl From`, `ExitCode`, `env::args` |
+  | 16 | `student_grades` | `src/Student_Grades/Student_Grades.rs` | iterator chains, closures, laziness, collecting into `Result`, `.all()`, `.max_by()` |
+  | 17 | `largest_finder` | `src/Largest_Finder/Largest_Finder.rs` | generics `<T>`, trait bounds, `where`, own `trait`, default methods, `&dyn Trait` |
+  | 18 | `lifetimes_lab` | `src/Lifetimes_Lab/Lifetimes_Lab.rs` | lifetimes `'a`, elision, structs that borrow, `'static` |
+  | 19 | `unit_tests` | `src/Unit_Tests/Unit_Tests.rs` | `#[test]`, `assert_eq!`, `#[cfg(test)]`, `#[should_panic]`, tests returning `Result` |
+  | 20 | `mini_grep` | `src/Mini_Grep/Mini_Grep.rs` | command-line arguments, `BufReader`, `eprintln!`, exit codes, `Default`, `impl Iterator` parameter |
+  | 21 | `text_adventure` | `src/Text_Adventure/Text_Adventure.rs` + `world.rs` | everything together: enums, structs, `HashMap`, modules, `Result`, tests that play the game |
 
-- Run a lesson: `cargo run --bin <binary>`
+- **Status:** the plan in `LEARNING_PLAN.md` (Parts 0-21) is complete.
+- Run a lesson: `cargo run --bin <binary>`. Run all tests: `cargo test`.
 - `src/main.rs` is the default Cargo stub, not a lesson.
 - `assets/` holds the demo videos (`<lesson>_demo.mp4`) used in the README and the LinkedIn posts.
 - Dependencies: `rand = "0.10"` (API: `rand::rng().random_range(a..=b)`, trait `rand::RngExt`).
